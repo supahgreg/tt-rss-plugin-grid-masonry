@@ -18,7 +18,7 @@ require(['dojo/_base/kernel', 'dojo/ready'], function  (dojo, ready) {
 				if (row_idx != -1) {
 					const next = this.rows[row_idx + num_columns];
 
-					if (next) {
+					if (next && window.getComputedStyle(next).gridColumn == "auto / auto") {
 						const delta_height = row.offsetHeight - row.querySelector('.content').offsetHeight - row.querySelector('.header').offsetHeight;
 
 						next.style.marginTop = `-${delta_height}px`;
