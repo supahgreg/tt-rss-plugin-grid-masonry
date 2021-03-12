@@ -38,6 +38,10 @@ require(['dojo/_base/kernel', 'dojo/ready'], function  (dojo, ready) {
 			},
 			fit_row: function(row) {
 
+				// still packed
+				if (row.hasAttribute('data-content'))
+					return;
+
 				if (window.getComputedStyle(row).gridColumn != "auto / auto") {
 					row.style.marginTop = '0px';
 					return;
