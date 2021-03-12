@@ -15,10 +15,10 @@ require(['dojo/_base/kernel', 'dojo/ready'], function  (dojo, ready) {
 				})
 			}),
 			intersection_observer: new IntersectionObserver(
-				(entries, observer) => {
+				(entries) => {
 					entries.forEach((entry) => {
-						if (entry.isIntersecting) Plugins.Grid_Masonry.fit_row(entry.target)}
-					);
+						if (entry.isIntersecting) Plugins.Grid_Masonry.fit_row(entry.target)
+					});
 				},
 				{threshold: [0, 0.5, 1], root: document.querySelector("#headlines-frame")}
 			),
