@@ -4,8 +4,11 @@ require(['dojo/_base/kernel', 'dojo/ready'], function  (dojo, ready) {
 	ready(function() {
 		Plugins.Grid_Masonry = {
 			rows: [],
-			observer: new ResizeObserver((entries) => {
+			resize_observer: new ResizeObserver((entries) => {
 				entries.forEach((entry) => Plugins.Grid_Masonry.fit_row(entry.target));
+			}),
+			mutation_observer: new MutationObserver((mutations) => {
+				mutations.forEach((mutation) => Plugins.Grid_Masonry.fit_row(mutation.target))
 			}),
 			fit_row: function(row) {
 				const num_columns = window.getComputedStyle(App.byId('headlines-frame')).gridTemplateColumns.split(' ').length;
@@ -16,12 +19,21 @@ require(['dojo/_base/kernel', 'dojo/ready'], function  (dojo, ready) {
 				const row_idx = this.rows.indexOf(row);
 
 				if (row_idx != -1) {
+
+					if (window.getComputedStyle(row).gridColumn != "auto / auto") {
+						row.style.marginTop = '0px';
+					}
+
 					const next = this.rows[row_idx + num_columns];
 
-					if (next && window.getComputedStyle(next).gridColumn == "auto / auto") {
-						const delta_height = row.offsetHeight - row.querySelector('.content').offsetHeight - row.querySelector('.header').offsetHeight;
+					if (next) {
+						if (window.getComputedStyle(next).gridColumn == "auto / auto" && window.getComputedStyle(row).gridColumn == "auto / auto") {
+							const delta_height = row.offsetHeight - row.querySelector('.content').offsetHeight - row.querySelector('.header').offsetHeight;
 
-						next.style.marginTop = `-${delta_height}px`;
+							next.style.marginTop = `-${delta_height}px`;
+						} else {
+							next.style.marginTop = '0px';
+						}
 					}
 				}
 			},
@@ -32,7 +44,8 @@ require(['dojo/_base/kernel', 'dojo/ready'], function  (dojo, ready) {
 				this.rows = [...App.findAll("div[id*=RROW]")];
 
 				this.rows.forEach((row) => {
-					this.observer.observe(row);
+					this.resize_observer.observe(row);
+					this.mutation_observer.observe(row, {attributes: true});
 				})
 			}
 		}
