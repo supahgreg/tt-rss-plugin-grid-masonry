@@ -1,6 +1,5 @@
 <?php
 class Grid_Masonry extends Plugin {
-	private $host;
 
 	function about() {
 		return array(null,
@@ -9,7 +8,7 @@ class Grid_Masonry extends Plugin {
 	}
 
 	function init($host) {
-		$this->host = $host;
+
 	}
 
 	function get_js() {
