@@ -26,7 +26,7 @@ require(['dojo/_base/kernel', 'dojo/ready'], function  (dojo, ready) {
 				}, {root: document.querySelector("#headlines-frame")}
 			),
 			get_columns: function() {
-				return window.getComputedStyle(App.byId('headlines-frame')).gridTemplateColumns.split(' ').length;
+				return window.getComputedStyle(document.getElementById('headlines-frame')).gridTemplateColumns.split(' ').length;
 			},
 			fit_next_of: function(row) {
 				const num_columns = this.get_columns();
@@ -65,7 +65,7 @@ require(['dojo/_base/kernel', 'dojo/ready'], function  (dojo, ready) {
 				if (!App.isCombinedMode() || !App.getInitParam("cdm_expanded") || !App.getInitParam("cdm_enable_grid"))
 					return;
 
-				this.rows = [...App.findAll("div[id*=RROW]")];
+				this.rows = [...document.querySelectorAll("div[id*=RROW]")];
 
 				this.rows.forEach((row) => {
 					this.resize_observer.observe(row);
